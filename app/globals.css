@@ -1,0 +1,214 @@
+@import "tailwindcss";
+
+@theme {
+  /* Green-Yellow gradient palette */
+  --color-emerald: #1a6b4a;
+  --color-forest: #155e3d;
+  --color-sage: #3d8b5e;
+  --color-mint: #e8f5e9;
+  --color-lime: #c8e64e;
+  --color-gold: #e2b93b;
+  --color-amber: #f5c842;
+  --color-cream: #fefdf4;
+  --color-ivory: #f9faf5;
+
+  /* Semantic tokens — light mode defaults */
+  --color-ink: #12312b;
+  --color-muted: #4c6b63;
+  --color-line: #d5e0d8;
+  --color-teacher: #277da1;
+  --color-school: #e76f51;
+
+  /* shadcn CSS variable bridge — light */
+  --color-background: #f9faf5;
+  --color-foreground: #12312b;
+  --color-card: #ffffff;
+  --color-card-foreground: #12312b;
+  --color-popover: #ffffff;
+  --color-popover-foreground: #12312b;
+  --color-primary: #1a6b4a;
+  --color-primary-foreground: #ffffff;
+  --color-secondary: #e8f5e9;
+  --color-secondary-foreground: #155e3d;
+  --color-muted-foreground: #4c6b63;
+  --color-accent-foreground: #155e3d;
+  --color-destructive: #dc2626;
+  --color-destructive-foreground: #ffffff;
+  --color-border: #d5e0d8;
+  --color-input: #d5e0d8;
+  --color-ring: #1a6b4a;
+
+  --radius: 0.75rem;
+  --font-sans: "Geist", sans-serif;
+  --font-serif: "Instrument Serif", serif;
+}
+
+/* ─── Dark mode overrides ─── */
+.dark {
+  --color-emerald: #34d399;
+  --color-forest: #2dd4a0;
+  --color-sage: #5eead4;
+  --color-mint: rgba(52, 211, 153, 0.1);
+  --color-gold: #fbbf24;
+  --color-amber: #f59e0b;
+  --color-ivory: #090e0c;
+
+  --color-ink: #f1f7f4;
+  --color-muted: #a8c4ba;
+  --color-line: #263832;
+
+  --color-background: #0d1411;
+  --color-foreground: #f1f7f4;
+  --color-card: #141e19;
+  --color-card-foreground: #f1f7f4;
+  --color-popover: #141e19;
+  --color-popover-foreground: #f1f7f4;
+  --color-primary: #34d399;
+  --color-primary-foreground: #0a0f0d;
+  --color-secondary: rgba(52, 211, 153, 0.12);
+  --color-secondary-foreground: #34d399;
+  --color-muted-foreground: #a8c4ba;
+  --color-accent-foreground: #34d399;
+  --color-destructive: #f87171;
+  --color-destructive-foreground: #ffffff;
+  --color-border: #263832;
+  --color-input: #263832;
+  --color-ring: #34d399;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 18px;
+}
+
+body {
+  background: var(--color-ivory);
+  color: var(--color-ink);
+  min-height: 100vh;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Gradient mesh background — light */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background:
+    radial-gradient(ellipse 70% 50% at 0% 0%, rgba(26, 107, 74, 0.07) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 40% at 100% 0%, rgba(200, 230, 78, 0.06) 0%, transparent 50%),
+    radial-gradient(ellipse 60% 50% at 80% 100%, rgba(226, 185, 59, 0.05) 0%, transparent 55%),
+    radial-gradient(ellipse 40% 30% at 30% 70%, rgba(61, 139, 94, 0.04) 0%, transparent 50%);
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.dark body::before {
+  background:
+    radial-gradient(ellipse 70% 50% at 0% 0%, rgba(52, 211, 153, 0.06) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 40% at 100% 0%, rgba(251, 191, 36, 0.04) 0%, transparent 50%),
+    radial-gradient(ellipse 60% 50% at 80% 100%, rgba(52, 211, 153, 0.03) 0%, transparent 55%),
+    radial-gradient(ellipse 40% 30% at 30% 70%, rgba(251, 191, 36, 0.02) 0%, transparent 50%);
+}
+
+/* Noise overlay */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  opacity: 0.4;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  background-size: 128px 128px;
+  pointer-events: none;
+}
+
+.dark body::after {
+  opacity: 0.25;
+}
+
+/* Gradient text utility */
+.gradient-text {
+  background: linear-gradient(135deg, var(--color-emerald) 0%, var(--color-sage) 40%, var(--color-gold) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Gradient border glow */
+.gradient-border {
+  position: relative;
+}
+.gradient-border::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background: linear-gradient(135deg, rgba(26, 107, 74, 0.2), rgba(200, 230, 78, 0.15), rgba(226, 185, 59, 0.2));
+  z-index: -1;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  padding: 1px;
+}
+
+.dark .gradient-border::before {
+  background: linear-gradient(135deg, rgba(52, 211, 153, 0.2), rgba(251, 191, 36, 0.12), rgba(52, 211, 153, 0.15));
+}
+
+/* Glass card */
+.glass-card {
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(213, 224, 216, 0.5);
+  border-radius: var(--radius);
+  box-shadow:
+    0 8px 32px rgba(18, 49, 43, 0.05),
+    0 1px 2px rgba(18, 49, 43, 0.03);
+}
+
+.dark .glass-card {
+  background: rgba(20, 30, 25, 0.85);
+  border-color: rgba(38, 56, 50, 0.6);
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.2),
+    0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+/* Leaflet z-index fix */
+.leaflet-container {
+  z-index: 0;
+}
+
+/* Shimmer skeleton */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.glass-shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(232, 245, 233, 0.3) 25%,
+    rgba(232, 245, 233, 0.7) 50%,
+    rgba(232, 245, 233, 0.3) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s ease-in-out infinite;
+}
+
+.dark .glass-shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(30, 46, 40, 0.3) 25%,
+    rgba(30, 46, 40, 0.6) 50%,
+    rgba(30, 46, 40, 0.3) 75%
+  );
+  background-size: 200% 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glass-shimmer {
+    animation: none;
+  }
+}
